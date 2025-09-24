@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інфографіка: Метод SITO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+        .step-number {
+            font-size: 3rem; /* Збільшений розмір для візуального акценту */
+            font-weight: 900;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem; /* Зафіксована ширина, щоб уникнути зміщення */
+        }
+        .rhythm-grid-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background-color: #f3f4f6;
+            margin-top: 1rem;
+            padding: 0.5rem;
+        }
+        .rhythm-grid {
+            display: grid;
+            grid-template-columns: repeat(32, minmax(25px, 1fr));
+            gap: 2px;
+            white-space: nowrap;
+        }
+        .rhythm-cell {
+            width: 25px;
+            height: 25px;
+            background-color: #d1d5db;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.1s ease;
+        }
+        .rhythm-cell.active {
+            background-color: #4CAF50;
+        }
+        .playing-cell {
+            transform: scale(1.1);
+            border: 2px solid #3b82f6;
+            box-shadow: 0 0 10px #3b82f6;
+        }
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        .color-selector-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid transparent;
+            font-weight: 600;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .color-selector-btn:hover {
+            transform: scale(1.05);
+        }
+        .color-selector-btn.active {
+            border-color: #4b5563;
+        }
+        .label-grid {
+            display: grid;
+            grid-template-columns: repeat(32, minmax(25px, 1fr));
+            gap: 2px;
+            white-space: nowrap;
+            margin-bottom: 0.5rem;
+        }
+        .label-cell {
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #374151;
+            font-weight: 700;
+        }
+        .bpm-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .bpm-control input {
+            width: 6rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="p-8">
+
+    <main class="max-w-6xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-2">Метод SITO</h1>
+            <p class="text-lg text-gray-600">Ваш ключ до "бачення" ритмічного скелета будь-якого треку.</p>
+        </header>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+
+            <!-- S - Subdivide -->
+            <div class="card">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="step-number text-slate-200">1</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Subdivide (Розділення)</h2>
+                </div>
+                <p class="text-gray-600">Виберіть найкрупнішу сітку — **чверті**. Уявіть її як сито, що просіює звуки. Перед початком просівання, намалюйте сітку з 32 клітинками, що відповідає двом тактам по 16-х долях.</p>
+                <div class="rhythm-grid-container">
+                    <div class="rhythm-grid" id="subdivide-grid">
+                        <!-- Cells for S -->
+                        <div class="rhythm-cell">1</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell">2</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell">3</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell">4</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell">1</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell">2</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell">3</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell">4</div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                        <div class="rhythm-cell"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- I - Identify -->
+            <div class="card">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="step-number text-slate-200">2</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Identify (Ідентифікація)</h2>
+                </div>
+                <p class="text-gray-600">Слухайте трек і відзначайте удари, які збігаються з клітинками. Наприклад, кік на «1» і снейр на «3». Використовуйте колірний код: &#x1F534; кік, &#x1F535; снейр, &#x1F7E2; перкусія.</p>
+                <div class="rhythm-grid-container">
+                    <div class="rhythm-grid" id="identify-grid">
+                        <!-- Cells for I -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- T - Tick -->
+            <div class="card">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="step-number text-slate-200">3</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Tick (Відбиття)</h2>
+                </div>
+                <p class="text-gray-600">Під час прослуховування фізично відбивайте кожну 16-ту долю рукою чи пальцем. Це допомагає синхронізувати слух і рух, закріплюючи фізичне відчуття пульсу. Поєднайте це з рухом голови: вниз на пульс (1, 2, 3, 4) і вгору на «&».</p>
+                <div class="flex items-center space-x-4 mt-4 justify-center">
+                    <div class="flex flex-col items-center">
+                        <div class="text-5xl">👇</div>
+                        <p class="text-sm font-semibold mt-2">1, 2, 3, 4</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="text-5xl">☝️</div>
+                        <p class="text-sm font-semibold mt-2">і, а</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- O - Organise (Interactive) -->
+            <div class="card lg:col-span-2">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="step-number text-slate-200">4</span>
+                    <h2 class="text-2xl font-bold text-gray-800">Organise (Організація)</h2>
+                </div>
+                <p class="text-gray-600">Перенесіть усі знайдені звуки на сітку. Вона стане вашою чіткою картою ритму, де ви бачите інтервали, запізнення та бек-біти. Клікайте на кнопки, щоб обрати інструмент, а потім клікайте на клітинки сітки, щоб відмітити їх.</p>
+                
+                <div class="flex flex-wrap gap-4 mt-4 mb-4 items-center">
+                    <button id="kick-btn" class="color-selector-btn bg-red-500 text-white active">Кік (K)</button>
+                    <button id="snare-btn" class="color-selector-btn bg-blue-500 text-white">Снейр (S)</button>
+                    <button id="hat-btn" class="color-selector-btn bg-green-500 text-white">Хет (H)</button>
+                    <button id="play-btn" class="color-selector-btn bg-green-700 text-white">Програти ▶️</button>
+                    <button id="stop-btn" class="color-selector-btn bg-gray-700 text-white">Стоп ⏹️</button>
+                    <button id="reset-btn" class="color-selector-btn bg-gray-500 text-white">Очистити</button>
+                    <div class="bpm-control">
+                        <label for="bpm-input" class="font-semibold text-gray-700">BPM:</label>
+                        <input type="number" id="bpm-input" value="120" min="60" max="240">
+                    </div>
+                </div>
+
+                <div class="rhythm-grid-container">
+                    <div class="label-grid">
+                        <div class="label-cell">1</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">2</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">3</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">4</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">1</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">2</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">3</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">4</div>
+                        <div class="label-cell">а</div>
+                        <div class="label-cell">і</div>
+                        <div class="label-cell">а</div>
+                    </div>
+                    <div class="rhythm-grid" id="organise-grid">
+                        <!-- Interactive cells for O will be generated here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Вибір елементів DOM
+            const organiseGrid = document.getElementById('organise-grid');
+            const kickBtn = document.getElementById('kick-btn');
+            const snareBtn = document.getElementById('snare-btn');
+            const hatBtn = document.getElementById('hat-btn');
+            const playBtn = document.getElementById('play-btn');
+            const stopBtn = document.getElementById('stop-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const identifyGrid = document.getElementById('identify-grid');
+            const bpmInput = document.getElementById('bpm-input');
+            
+            // Налаштування стану
+            let selectedColor = {
+                className: 'bg-red-500',
+                text: 'K'
+            };
+
+            const colors = {
+                kick: { className: 'bg-red-500', text: 'K' },
+                snare: { className: 'bg-blue-500', text: 'S' },
+                hat: { className: 'bg-green-500', text: 'H' },
+                empty: { className: 'bg-gray-300', text: '' }
+            };
+
+            let playInterval = null;
+            let currentStep = 0;
+
+            // Налаштування аудіо
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+            function playSound(type) {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+
+                switch (type) {
+                    case 'kick':
+                        playKick();
+                        break;
+                    case 'snare':
+                        playSnare();
+                        break;
+                    case 'hat':
+                        playHat();
+                        break;
+                }
+            }
+
+            function playKick() {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(150, audioContext.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                gain.gain.setValueAtTime(1, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+
+                osc.start();
+                osc.stop(audioContext.currentTime + 0.5);
+            }
+
+            function playSnare() {
+                // Основний тон для снейра
+                const osc = audioContext.createOscillator();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, audioContext.currentTime);
+
+                const oscGain = audioContext.createGain();
+                oscGain.gain.setValueAtTime(1, audioContext.currentTime);
+                oscGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+                
+                // Білий шум для снейра
+                const whiteNoise = audioContext.createBufferSource();
+                const bufferSize = audioContext.sampleRate * 0.5;
+                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                const output = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+                whiteNoise.buffer = buffer;
+                
+                const noiseGain = audioContext.createGain();
+                noiseGain.gain.setValueAtTime(1, audioContext.currentTime);
+                noiseGain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+
+                const noiseFilter = audioContext.createBiquadFilter();
+                noiseFilter.type = 'highpass';
+                noiseFilter.frequency.value = 1000;
+
+                // З'єднання вузлів
+                const masterGain = audioContext.createGain();
+                osc.connect(oscGain).connect(masterGain);
+                whiteNoise.connect(noiseGain).connect(noiseFilter).connect(masterGain);
+                masterGain.connect(audioContext.destination);
+                
+                // Запуск та зупинка
+                osc.start();
+                whiteNoise.start();
+
+                osc.stop(audioContext.currentTime + 0.1);
+                whiteNoise.stop(audioContext.currentTime + 0.2);
+            }
+
+            function playHat() {
+                const whiteNoise = audioContext.createBufferSource();
+                const bufferSize = audioContext.sampleRate * 0.5;
+                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+                const output = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+                whiteNoise.buffer = buffer;
+                
+                const hatGain = audioContext.createGain();
+                hatGain.gain.setValueAtTime(1, audioContext.currentTime);
+                hatGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+
+                const hatFilter = audioContext.createBiquadFilter();
+                hatFilter.type = 'highpass';
+                hatFilter.frequency.value = 4000;
+
+                whiteNoise.connect(hatGain);
+                hatGain.connect(hatFilter);
+                hatFilter.connect(audioContext.destination);
+
+                whiteNoise.start();
+                whiteNoise.stop(audioContext.currentTime + 0.1);
+            }
+
+            // Функція для візуалізації сітки в розділі "Identify"
+            function renderIdentifyGrid() {
+                const sampleRhythm = [
+                    colors.kick, colors.empty, colors.empty, colors.empty,
+                    colors.empty, colors.empty, colors.snare, colors.empty,
+                    colors.empty, colors.empty, colors.empty, colors.empty,
+                    colors.empty, colors.hat, colors.empty, colors.empty,
+                    colors.kick, colors.empty, colors.empty, colors.empty,
+                    colors.empty, colors.empty, colors.snare, colors.empty,
+                    colors.kick, colors.empty, colors.empty, colors.empty,
+                    colors.empty, colors.empty, colors.snare, colors.empty
+                ];
+                
+                identifyGrid.innerHTML = '';
+                sampleRhythm.forEach(cellData => {
+                    const cell = document.createElement('div');
+                    cell.className = `rhythm-cell ${cellData.className}`;
+                    cell.textContent = cellData.text;
+                    identifyGrid.appendChild(cell);
+                });
+            }
+
+            // Функція для відтворення сітки
+            function renderOrganiseGrid() {
+                organiseGrid.innerHTML = '';
+                for (let i = 0; i < 32; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'rhythm-cell bg-gray-300';
+                    cell.dataset.index = i;
+                    organiseGrid.appendChild(cell);
+                }
+            }
+
+            // Обробник кліків на клітинку
+            function handleCellClick(e) {
+                const cell = e.target.closest('.rhythm-cell');
+                if (!cell) return;
+
+                const hasSelectedClass = cell.classList.contains(selectedColor.className);
+                const isSelectedDrum = cell.textContent === selectedColor.text;
+
+                if (hasSelectedClass && isSelectedDrum) {
+                    // Якщо клітинка вже має обраний колір, очистити її
+                    cell.className = 'rhythm-cell bg-gray-300';
+                    cell.textContent = '';
+                } else {
+                    // Інакше, оновити клітинку з новим кольором
+                    cell.className = `rhythm-cell ${selectedColor.className}`;
+                    cell.textContent = selectedColor.text;
+                    
+                    // Відтворюємо звук, коли клітинка стає активною
+                    if (selectedColor.text === 'K') {
+                        playSound('kick');
+                    } else if (selectedColor.text === 'S') {
+                        playSound('snare');
+                    } else if (selectedColor.text === 'H') {
+                        playSound('hat');
+                    }
+                }
+            }
+
+            // Обробник вибору кольору
+            function handleColorSelect(e) {
+                // Видалення активного стану з усіх кнопок
+                document.querySelectorAll('.color-selector-btn').forEach(btn => btn.classList.remove('active'));
+                
+                // Додавання активного стану до обраної кнопки
+                e.target.classList.add('active');
+
+                // Оновлення обраного кольору
+                if (e.target.id === 'kick-btn') {
+                    selectedColor = colors.kick;
+                } else if (e.target.id === 'snare-btn') {
+                    selectedColor = colors.snare;
+                } else if (e.target.id === 'hat-btn') {
+                    selectedColor = colors.hat;
+                }
+            }
+
+            // Функція для програвання ритму
+            function playRhythm() {
+                if (playInterval) return; // Уникнення запуску декількох відтворень
+
+                const cells = document.querySelectorAll('#organise-grid .rhythm-cell');
+                currentStep = 0;
+                
+                // Отримання значення BPM з поля вводу
+                const bpm = parseInt(bpmInput.value, 10);
+                // Розрахунок інтервалу для 16-ї долі
+                const intervalTime = (60000 / bpm) / 4; 
+
+                playInterval = setInterval(() => {
+                    // Видаляємо клас підсвічування з попередньої клітинки
+                    const prevCell = cells[currentStep - 1] || cells[cells.length - 1];
+                    prevCell.classList.remove('playing-cell');
+
+                    // Перевіряємо, чи потрібно скинути крок для зациклення
+                    if (currentStep >= cells.length) {
+                        currentStep = 0;
+                    }
+
+                    const cell = cells[currentStep];
+                    cell.classList.add('playing-cell');
+
+                    const cellText = cell.textContent;
+                    if (cellText === 'K') {
+                        playSound('kick');
+                    } else if (cellText === 'S') {
+                        playSound('snare');
+                    } else if (cellText === 'H') {
+                        playSound('hat');
+                    }
+                    currentStep++;
+                }, intervalTime);
+            }
+
+            // Функція для зупинки програвання
+            function stopRhythm() {
+                clearInterval(playInterval);
+                playInterval = null;
+                // Видаляємо підсвічування з усіх клітинок
+                document.querySelectorAll('.rhythm-cell').forEach(cell => cell.classList.remove('playing-cell'));
+            }
+            
+            // Обробник кнопки "Очистити"
+            function handleReset() {
+                stopRhythm();
+                renderOrganiseGrid();
+            }
+
+            // Додавання обробників подій
+            kickBtn.addEventListener('click', handleColorSelect);
+            snareBtn.addEventListener('click', handleColorSelect);
+            hatBtn.addEventListener('click', handleColorSelect);
+            playBtn.addEventListener('click', playRhythm);
+            stopBtn.addEventListener('click', stopRhythm);
+            resetBtn.addEventListener('click', handleReset);
+            organiseGrid.addEventListener('click', handleCellClick);
+            
+            // Початкове відтворення сіток
+            renderIdentifyGrid();
+            renderOrganiseGrid();
+        });
+    </script>
+</body>
+</html>
